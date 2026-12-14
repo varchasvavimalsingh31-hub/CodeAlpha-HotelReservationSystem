@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Reservation System | CodeAlpha Java Internship</title>
+<style>
+:root {
+  --paper: #fbfcfd;
+  --panel: #f0f4f8;
+  --ink: #17233a;
+  --muted: #55627a;
+  --rule: #cfd9e6;
+  --accent: #b4532a;
+  --code-bg: #14213a;
+  --code-ink: #e6edf7;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1624;
+    --panel: #172033;
+    --ink: #e8eef8;
+    --muted: #9aa8c0;
+    --rule: #2a3a56;
+    --accent: #f0905f;
+    --code-bg: #0a101c;
+    --code-ink: #dbe6f7;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  line-height: 1.7;
+}
+main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1, h2, h3 { font-family: "Gill Sans", "Trebuchet MS", Candara, "Segoe UI", sans-serif; line-height: 1.2; }
+h1 { font-size: 2.6rem; margin: 0 0 .4rem; letter-spacing: -.02em; }
+h2 { font-size: 1.45rem; margin: 3rem 0 .8rem; padding-bottom: .4rem; border-bottom: 2px solid var(--rule); }
+p { margin: .6rem 0; max-width: 40rem; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 38rem; }
+.key {
+  display: inline-block;
+  width: 3.2rem; height: 3.2rem;
+  border: 3px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  text-align: center;
+  font: 700 1.5rem/2.7rem "Gill Sans", "Trebuchet MS", sans-serif;
+  transform: rotate(-6deg);
+  vertical-align: middle;
+  margin-right: .7rem;
+}
+.badges { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.badges li { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: .15rem .65rem; font: .85rem "Gill Sans", "Trebuchet MS", sans-serif; }
+ul.plain { padding-left: 1.2rem; }
+ul.plain li { margin: .35rem 0; }
+pre, code { font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace; }
+code { background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: .05rem .35rem; font-size: .88em; }
+pre { background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 1rem 1.2rem; overflow-x: auto; font-size: .86rem; line-height: 1.55; margin: .9rem 0; }
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .55rem .8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { background: var(--panel); font-family: "Gill Sans", "Trebuchet MS", sans-serif; font-weight: 600; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.room { border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 6px; padding: .9rem 1.1rem 1rem; background: var(--panel); }
+.room h3 { margin: 0; font-size: 1.15rem; }
+.room .price { font: 700 1.3rem "Gill Sans", "Trebuchet MS", sans-serif; color: var(--accent); margin: .2rem 0; }
+.room p { margin: .25rem 0; font-size: .92rem; color: var(--muted); }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 2.6rem; margin: 1.1rem 0; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: .1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 .9rem/1.8rem "Gill Sans", "Trebuchet MS", sans-serif; text-align: center; }
+.note { border-left: 4px solid var(--accent); background: var(--panel); padding: .7rem 1rem; border-radius: 0 6px 6px 0; max-width: 40rem; }
+nav { margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-family: "Gill Sans", "Trebuchet MS", sans-serif; font-size: .95rem; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+@media (max-width: 520px) { h1 { font-size: 2rem; } html { font-size: 16px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span class="key" aria-hidden="true">H</span>Hotel Reservation System</h1>
+  <p class="lead">A console-based Java application to search, book and manage hotel rooms, with simulated payments and bookings saved to files.</p>
+  <ul class="badges">
+    <li>Java 8 or newer</li>
+    <li>Console app</li>
+    <li>CodeAlpha Java Internship, Task 4</li>
+  </ul>
+  <nav aria-label="Page sections">
+    <a href="#features">Features</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#run">How to run</a>
+    <a href="#menu">Menu</a>
+    <a href="#booking">Booking flow</a>
+    <a href="#payment">Payment</a>
+    <a href="#refund">Refund policy</a>
+    <a href="#structure">Project structure</a>
+    <a href="#data">Saved data</a>
+  </nav>
+</header>
+
+<h2 id="features">What it does</h2>
+<ul class="plain">
+  <li>Offers 11 rooms in three categories: Standard, Deluxe and Suite.</li>
+  <li>Searches availability by check-in and check-out date, and by category.</li>
+  <li>Prevents double booking: a room cannot be reserved for overlapping dates.</li>
+  <li>Shows a price breakdown with room charges and 12% tax before payment.</li>
+  <li>Simulates payment by card, UPI or net banking. No real money is charged.</li>
+  <li>Cancels reservations and calculates a refund by policy.</li>
+  <li>Shows booking details by reservation ID or guest name, plus an admin view of all reservations with revenue.</li>
+  <li>Saves rooms and bookings to CSV files so data survives a restart.</li>
+</ul>
+
+<h2 id="rooms">Room categories</h2>
+<div class="rooms">
+  <div class="room">
+    <h3>Standard</h3>
+    <div class="price">Rs. 2,500 / night</div>
+    <p>Up to 2 guests. Rooms 101 to 105.</p>
+    <p>Queen bed, Wi-Fi, LED TV, work desk.</p>
+  </div>
+  <div class="room">
+    <h3>Deluxe</h3>
+    <div class="price">Rs. 4,500 / night</div>
+    <p>Up to 3 guests. Rooms 201 to 204.</p>
+    <p>King bed, city view, mini-bar, Wi-Fi, LED TV.</p>
+  </div>
+  <div class="room">
+    <h3>Suite</h3>
+    <div class="price">Rs. 8,000 / night</div>
+    <p>Up to 4 guests. Rooms 301 and 302.</p>
+    <p>Living room, king bed, bathtub, free breakfast, lounge access.</p>
+  </div>
+</div>
+
+<h2 id="run">How to run</h2>
+<ol class="steps">
+  <li>
+    <strong>Install Java.</strong> You need JDK 8 or newer. Check with:
+    <pre><code>javac -version</code></pre>
+  </li>
+  <li>
+    <strong>Open a terminal in the project folder</strong> (the one that contains <code>src</code>) and compile:
+    <pre><code>javac -d out src/*.java</code></pre>
+  </li>
+  <li>
+    <strong>Start the program:</strong>
+    <pre><code>java -cp out Main</code></pre>
+  </li>
+</ol>
+<p class="note">Run the program from the project folder. The <code>data</code> folder is created there on first use.</p>
+
+<h2 id="menu">Using the menu</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>Option</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td>1. View room categories &amp; all rooms</td><td>Shows prices, capacity, amenities and which rooms are free tonight.</td></tr>
+    <tr><td>2. Search available rooms</td><td>Asks for dates and a category, then lists free rooms with the price for the stay.</td></tr>
+    <tr><td>3. Book a room</td><td>Runs the full booking flow, from dates to payment and receipt.</td></tr>
+    <tr><td>4. Cancel a reservation</td><td>Looks up the booking, shows the refund and asks for confirmation.</td></tr>
+    <tr><td>5. View booking details</td><td>Prints the receipt for a reservation ID such as <code>RES1001</code>.</td></tr>
+    <tr><td>6. View my bookings</td><td>Finds bookings by guest name.</td></tr>
+    <tr><td>7. View all reservations</td><td>Admin table of every booking with total revenue from active bookings.</td></tr>
+    <tr><td>0. Exit</td><td>Closes the program. Bookings are already saved.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="booking">Booking flow</h2>
+<ol class="steps">
+  <li>Enter check-in and check-out dates as <code>yyyy-mm-dd</code>. Past dates and stays longer than 30 nights are rejected.</li>
+  <li>Choose a category, or any category, and see the available rooms with prices.</li>
+  <li>Pick a room number from the list.</li>
+  <li>Enter the guest name and a 10-digit phone number.</li>
+  <li>Review the summary: room charges, 12% tax and the total.</li>
+  <li>Pay, then receive the confirmed booking with a reservation ID.</li>
+</ol>
+<p>Example receipt:</p>
+<pre><code>------------------------------------------------
+             BOOKING DETAILS
+------------------------------------------------
+Reservation ID : RES1001
+Status         : CONFIRMED
+Guest name     : Ananya Singh
+Phone          : 9876543210
+Room           : 201 (Deluxe)
+Check-in       : 2026-12-20
+Check-out      : 2026-12-23  (3 night(s))
+Room charges   : Rs. 13,500.00
+Taxes (12%)    : Rs. 1,620.00
+Total paid     : Rs. 15,120.00
+Payment        : Card ending 1111
+Transaction ID : TXN...
+------------------------------------------------</code></pre>
+
+<h2 id="payment">Payment simulation</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>Method</th><th>Validation</th><th>Test value</th></tr></thead>
+  <tbody>
+    <tr><td>Credit/Debit Card</td><td>13 to 19 digits that pass the Luhn checksum</td><td><code>4111 1111 1111 1111</code></td></tr>
+    <tr><td>UPI</td><td>ID in the form <code>name@bank</code></td><td><code>name@okbank</code></td></tr>
+    <tr><td>Net Banking</td><td>Bank name must not be empty</td><td>Any bank name</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A valid payment returns a transaction ID. An invalid one shows an error and the booking is not created. Only the last four card digits are stored.</p>
+
+<h2 id="refund">Cancellation and refunds</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>When you cancel</th><th>Refund</th></tr></thead>
+  <tbody>
+    <tr><td>Before the check-in day</td><td>100% of the total</td></tr>
+    <tr><td>On or after the check-in day, before check-out</td><td>50% of the total</td></tr>
+    <tr><td>After the stay has ended</td><td>Not allowed</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A cancelled room becomes available again for those dates.</p>
+
+<h2 id="structure">Project structure</h2>
+<pre><code>CodeAlpha_HotelReservationSystem/
+├── src/
+│   ├── RoomCategory.java    enum: Standard, Deluxe, Suite with price and amenities
+│   ├── Room.java            a hotel room
+│   ├── Reservation.java     a booking and its receipt
+│   ├── PaymentService.java  payment and refund simulation, Luhn check
+│   ├── FileStorage.java     reads and writes the CSV files
+│   ├── Hotel.java           search, booking and cancellation logic
+│   └── Main.java            console menu and input handling
+├── README.html
+├── README.md
+└── .gitignore</code></pre>
+
+<h2 id="data">Saved data</h2>
+<p>The program creates a <code>data</code> folder with two files:</p>
+<ul class="plain">
+  <li><code>data/rooms.csv</code> holds the room number and category of each room.</li>
+  <li><code>data/reservations.csv</code> holds every booking, including cancelled ones and their refunds.</li>
+</ul>
+<p>Delete the <code>data</code> folder to reset the hotel to its default rooms with no bookings.</p>
+
+<h2>Concepts used</h2>
+<ul class="plain">
+  <li>Object-oriented design with classes, enums and composition</li>
+  <li>Collections for managing rooms and reservations</li>
+  <li>The Java Time API for dates and stay length</li>
+  <li>File handling with <code>java.nio.file</code></li>
+  <li>Input validation and the Luhn algorithm</li>
+</ul>
+
+<footer>Built for the CodeAlpha Java Programming Internship.</footer>
+</main>
+</body>
+</html>
